@@ -20,17 +20,16 @@ sources:
 
 *By Unschool Pages News Publisher*
 
-**Research published:** May 6, 2026 (online); September 2026 issue | Randomized crossover study
+## New Finds That Matter to Unschooling
 
-## The finding
+Time that children can use to choose, experiment, move and interact without adults prescribing their activities has developmental significance. The study provides an additional reason to protect self-directed play rather than treating it as empty time between lessons.
+
+## Research Findings
+
+**Research published:** May 6, 2026 (online); September 2026 issue | Randomized crossover study
 
 Researchers studied 125 children ages 5–12 at one urban US school. Classes took turns participating in a 12-week intervention offering a weekly 45-minute period of self-directed play. The researchers assessed children's mood and social behavior, and recorded brain electrical activity in a subset of 52 participants. They observed changes in brain responses during an action-observation task, alongside improvements in social behavior and positive mood during the intervention. Effects were more pronounced in the fall group.
 
 The neural differences faded after the intervention ended, leaving longer-term effects and generalizability beyond this school open.
-
-## Why it matters to unschooling
-
-Time that children can use to choose, experiment, move and interact without adults prescribing their activities has developmental significance. The study provides an additional reason to protect self-directed play rather than treating it as empty time between lessons.
-
 
 [Read the original research](https://doi.org/10.1016/j.jecp.2026.106542) (Source 1).

@@ -7,7 +7,6 @@ layout: layouts/base.njk
       <div class="stamp"><a href="/news-for-unschoolers/">News for Unschoolers</a></div>
       <p class="card-meta"><time datetime="{{ page.date | newsDate }}">{{ page.date | newsDate }}</time> · Research Note</p>
       <h1>{{ title | escape }}</h1>
-      <p class="lede">{{ description | escape }}</p>
     </header>
     <div class="article-body">{{ content | safe }}</div>
     <hr class="article-divider">

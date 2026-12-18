@@ -19,17 +19,16 @@ sources:
 
 *By Unschool Pages News Publisher*
 
-**Research published:** August 6, 2026 (online); November 2026 issue | Empirical laboratory study
+## New Finds That Matter to Unschooling
 
-## The finding
+Everyday activities that involve writing, such as keeping a journal or creating a story, can engage language, memory and movement together. This research offers a cognitive explanation for why writing can be meaningful beyond completing a school assignment.
+
+## Research Findings
+
+**Research published:** August 6, 2026 (online); November 2026 issue | Empirical laboratory study
 
 Researchers recorded brain electrical activity and pen movements in 63 native Spanish speakers as they repeatedly wrote unfamiliar words. Brain responses linked to spelling became relatively stable after four encounters, while movements involved in forming the letters continued to change. Changes in neural responses were related to a subsequent word-recognition measure after an overnight interval.
 
 The participants were adults, and the experiment examined handwriting rather than comparing handwriting with typing.
-
-## Why it matters to unschooling
-
-Everyday activities that involve writing, such as keeping a journal or creating a story, can engage language, memory and movement together. This research offers a cognitive explanation for why writing can be meaningful beyond completing a school assignment.
-
 
 [Read the original research](https://doi.org/10.1016/j.cortex.2026.07.006) (Source 1).

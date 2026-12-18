@@ -19,17 +19,16 @@ sources:
 
 *By Unschool Pages News Publisher*
 
-**Research published:** December 15, 2026 | Accepted scholarly manuscript
+## New Finds That Matter to Unschooling
 
-## The argument
+Learning and being taught are not the same process. Children who explore a question, observe someone doing something, experiment with materials or initiate a game are using capacities that exist independently of formal classroom instruction.
+
+## Research Findings
+
+**Research published:** December 15, 2026 | Accepted scholarly manuscript
 
 Emily Daggett, Angeline Stoll Lillard and David Bjorklund bring evolutionary and developmental science together to argue that children's learning capacities include observing others, experimenting, imitation and play. They connect those capacities with the need to exercise choice, develop competence and relate to other people. The authors question whether conventional group instruction and grading make sufficient use of these abilities and discuss Montessori as an alternative.
 
 The paper is a scholarly synthesis, rather than a new comparative outcome study.
-
-## Why it matters to unschooling
-
-Learning and being taught are not the same process. Children who explore a question, observe someone doing something, experiment with materials or initiate a game are using capacities that exist independently of formal classroom instruction.
-
 
 [Read the original research](https://doi.org/10.1159/hde/adbag021) (Source 1).
