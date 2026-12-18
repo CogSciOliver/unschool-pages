@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: News for Unschoolers
+permalink: /news-for-unschoolers/
+description: Research and developments relevant to unschooling, homeschooling, natural learning and human development.
+---
+<div class="browse-layout">
+  <section class="section-hero notebook-panel">
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ description }}</p>
+    <p>Explore research findings, what they can tell us, and what they cannot establish about self-directed learning.</p>
+  </section>
+  <section class="section-block">
+    <h2>Latest research</h2>
+    {% if collections.newsNotes.length %}
+    <div class="card-grid">
+      {% for note in collections.newsNotes %}
+        {% if loop.index <= 6 %}{% include "partials/news-note-card.njk" %}{% endif %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>The research archive will appear here as notes are published.</p>
+    {% endif %}
+  </section>
+  <section class="section-block">
+    <h2>Monthly archives</h2>
+    {% if collections.newsMonths.length %}
+    <ul class="path-list">
+      {% for month in collections.newsMonths %}
+      <li><a href="{{ month.url }}">{{ month.label }} ({{ month.items.length }})</a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>No published months yet.</p>
+    {% endif %}
+  </section>
+</div>

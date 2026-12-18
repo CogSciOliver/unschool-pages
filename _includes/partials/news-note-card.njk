@@ -1,0 +1,6 @@
+<article class="post-card notebook-panel">
+  <div class="line-space-reset"></div>
+  <div class="card-meta"><time datetime="{{ note.date | newsDate }}">{{ note.date | newsDate }}</time> · Research Note</div>
+  <h3><a href="{{ note.url }}">{{ note.data.title | escape }}</a></h3>
+  <p>{{ note.data.description | escape }}</p>
+</article>

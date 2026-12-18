@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+---
+<div class="article-layout">
+  <article class="article notebook-page">
+    <header class="article-header">
+      <div class="stamp"><a href="/news-for-unschoolers/">News for Unschoolers</a></div>
+      <p class="card-meta"><time datetime="{{ page.date | newsDate }}">{{ page.date | newsDate }}</time> · Research Note</p>
+      <h1>{{ title | escape }}</h1>
+      <p class="lede">{{ description | escape }}</p>
+    </header>
+    <div class="article-body">{{ content | safe }}</div>
+    <hr class="article-divider">
+    <section aria-labelledby="research-sources">
+      <h2 id="research-sources">Sources</h2>
+      <ol>
+        {% for source in sources %}
+        <li><a href="{{ source.url | escape }}">{{ source.title | escape }}</a> ({{ source.publisher | escape }})</li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section aria-labelledby="research-topics">
+      <h2 id="research-topics">Explore related topics</h2>
+      <ul>
+        {% for topic in topic_hubs %}
+        <li><a href="/topics/{{ topic }}/">{{ topic | replace("-", " ") | title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    <p><a href="{{ page.date | newsMonthUrl }}">All research for {{ page.date | newsMonthLabel }}</a></p>
+  </article>
+</div>

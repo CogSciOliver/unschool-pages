@@ -4,6 +4,7 @@ module.exports = [
   { key: "lab", title: "Deschooling Lab", url: "/deschooling-lab/", icon: "✎" },
   { key: "stories", title: "Stories", url: "/stories/", icon: "☁" },
   { key: "rabbit-holes", title: "Rabbit Holes", url: "/rabbit-holes/", icon: "↳" },
+  { key: "news-for-unschoolers", title: "News for Unschoolers", url: "/news-for-unschoolers/", icon: "◇" },
   { key: "books", title: "Books", url: "/books/", icon: "▣" },
   { key: "unschooling-pta", title: "Unschooling PTA", url: "/unschooling-pta/", icon: "♥" }
 ];
