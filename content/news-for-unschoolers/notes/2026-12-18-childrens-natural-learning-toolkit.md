@@ -10,7 +10,6 @@ topic_hubs:
   - natural-learning
   - cognition
   - self-directed-learning
-  - deschooling
   - play
 sources:
   - title: "School for Humans: Childhood Education and Evolutionary Match"
@@ -26,12 +25,11 @@ sources:
 
 Emily Daggett, Angeline Stoll Lillard and David Bjorklund bring evolutionary and developmental science together to argue that children's learning capacities include observing others, experimenting, imitation and play. They connect those capacities with the need to exercise choice, develop competence and relate to other people. The authors question whether conventional group instruction and grading make sufficient use of these abilities and discuss Montessori as an alternative.
 
+The paper is a scholarly synthesis, rather than a new comparative outcome study.
+
 ## Why it matters to unschooling
 
-Deschooling requires recognizing the difference between learning and being taught. Children who explore a question, observe someone doing something, experiment with materials or initiate a game are using capacities that exist independently of formal classroom instruction.
+Learning and being taught are not the same process. Children who explore a question, observe someone doing something, experiment with materials or initiate a game are using capacities that exist independently of formal classroom instruction.
 
-## What the evidence cannot establish
-
-This is a scholarly synthesis and argument, not a new controlled comparison of unschooling and conventional education. Montessori is the specific alternative discussed; the paper does not establish comparative outcomes for unschooled children.
 
 [Read the original research](https://doi.org/10.1159/hde/adbag021) (Source 1).

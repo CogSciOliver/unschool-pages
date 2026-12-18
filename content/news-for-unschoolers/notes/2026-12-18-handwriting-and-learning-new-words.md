@@ -25,12 +25,11 @@ sources:
 
 Researchers recorded brain electrical activity and pen movements in 63 native Spanish speakers as they repeatedly wrote unfamiliar words. Brain responses linked to spelling became relatively stable after four encounters, while movements involved in forming the letters continued to change. Changes in neural responses were related to a subsequent word-recognition measure after an overnight interval.
 
+The participants were adults, and the experiment examined handwriting rather than comparing handwriting with typing.
+
 ## Why it matters to unschooling
 
 Everyday activities that involve writing, such as keeping a journal or creating a story, can engage language, memory and movement together. This research offers a cognitive explanation for why writing can be meaningful beyond completing a school assignment.
 
-## What the evidence cannot establish
-
-The experiment involved adults and did not investigate children, self-directed writing or comparisons with typing. It does not establish that handwriting is necessary for learning, that four repetitions are sufficient in other contexts, or that children should be required to copy words.
 
 [Read the original research](https://doi.org/10.1016/j.cortex.2026.07.006) (Source 1).
