@@ -2,6 +2,10 @@
 
 This section is an extension of directory-driven Markdown and topic hubs, not a new CMS. It is a research digest, not Danii Oliver's personal opinion. No sample or unverified research is included.
 
+## Editorial terminology
+
+Unschooling or self-directed learning is for the person learning. Deschooling is for the parent who is stuck in performance habits related to their schoolish training; it is the process of shedding that paradigm emotionally, behaviorally and psychologically. Keep these distinct in headlines, explanations, implications and topic hubs. Use unschooling when discussing children's learning experiences and environments; use deschooling when discussing parents' shedding of school-conditioned performance habits.
+
 ## One file per development
 
 Place approved research notes in `content/news-for-unschoolers/notes/YYYY-MM-DD-slug.md`. Date = editorial publication date (UTC day), not necessarily the research publication date. The date and slug determine the stable route. Use the existing topic hub slugs when applicable; new descriptive lowercase slugs create new hubs. Do not invent links or attribute findings to the author.

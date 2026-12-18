@@ -7,7 +7,6 @@ format: Research Note
 permalink: /news-for-unschoolers/2026/12/18/learning-environments-and-mental-health/
 topic_hubs:
   - unschooling
-  - deschooling
   - learning-environments
   - mental-health
 sources:
@@ -26,7 +25,7 @@ Researchers linked administrative education records with mental-health measures 
 
 ## Why it matters to unschooling
 
-Where and how children spend their days is relevant to their wellbeing. Deschooling can include examining the conditions of a child's daily life rather than automatically prioritizing institutional expectations, attendance or performance.
+Children's environments deserve consideration when unschooling. Where and how children spend their days is relevant to their wellbeing, and the conditions in which they live and learn deserve attention beyond institutional measures of attendance or performance.
 
 ## What the evidence cannot establish
 
