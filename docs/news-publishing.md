@@ -25,7 +25,7 @@ sources:
 ---
 ```
 
-Example schema only; do not publish this placeholder. Write the body below frontmatter with concise sections for the finding, why it matters to unschoolers, and evidence limitations. Identify source type (peer-reviewed study, preprint, reporting, etc.), population, jurisdiction and uncertainty where relevant. Keep interpretations distinct from claims of the research. Cite primary sources where available; use multiple sources when needed. Use links and numbered source references consistently. Avoid attributing AI-generated summaries to Danii Oliver.
+Example schema only; do not publish this placeholder. Write the body below frontmatter with concise sections for the finding, why it matters to unschoolers, and evidence limitations. Identify source type (peer-reviewed study, preprint, reporting, etc.), population, jurisdiction and uncertainty where relevant. Keep interpretations distinct from claims of the research. Cite primary sources where available; use multiple sources when needed. Use links and numbered source references consistently. Avoid attributing AI-generated summaries to Danii Oliver. Attribute all summaries to Unschool Pages News Publisher.
 
 Before publishing, check dates, source links, exact claims and existing notes for duplicate developments. Do not publish merely to meet a quota. Keep drafts outside the content directory until approved. Never include private briefing material.
 
