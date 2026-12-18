@@ -4,13 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ description or site.description }}">
+  <title>{% if title %}{{ title | escape }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ (description or site.description) | escape }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-  <meta property="og:title" content="{% if title %}{{ title }} | {% endif %}{{ site.title }}">
-  <meta property="og:description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{% if title %}{{ title | escape }} | {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{{ (description or site.description) | escape }}">
   <meta property="og:url" content="{{ site.url }}{{ page.url }}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{% if format == 'Research Note' %}article{% else %}website{% endif %}">
+  {% if format == 'Research Note' %}
+  <meta property="article:published_time" content="{{ page.date | newsDate }}">
+  <script type="application/ld+json">{{ site | researchSchema(page, title, description, sources, topic_hubs) | safe }}</script>
+  {% endif %}
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/shell.css">
   <link rel="stylesheet" href="/assets/css/components.css">

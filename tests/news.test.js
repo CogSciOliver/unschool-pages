@@ -1,0 +1,106 @@
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const news = require("../lib/news");
+
+function fixture(day, slug, title = "Fixture note") {
+  const url = "/news-for-unschoolers/" + day.slice(0, 7).replace("-", "/") + "/" + day.slice(8) + "/" + slug + "/";
+  return {
+    inputPath: "content/news-for-unschoolers/notes/" + day + "-" + slug + ".md",
+    date: new Date(day + "T00:00:00Z"),
+    url,
+    data: {
+      date: day, title, description: "Fixture only.", permalink: url,
+      layout: "layouts/research-note.njk", format: "Research Note",
+      topic_hubs: ["cognition", "play"],
+      sources: [{ title: "Fixture source", publisher: "Fixture publisher", url: "https://example.org/" + slug }]
+    }
+  };
+}
+
+test("validation fails closed for malformed note metadata", () => {
+  const valid = fixture("2026-12-18", "validated-note");
+  assert.equal(news.validateNote(valid), valid);
+  for (const invalid of [
+    { ...valid.data, sources: [] },
+    { ...valid.data, sources: [{ title: "x", publisher: "y", url: "javascript:alert(1)" }] },
+    { ...valid.data, sources: [{ title: "x", publisher: "y", url: "https://user:pass@example.org/" }] },
+    { ...valid.data, topic_hubs: ["../untrusted"] },
+    { ...valid.data, date: "2026-12-19" },
+    { ...valid.data, permalink: "/incorrect/" },
+    { ...valid.data, layout: "layouts/article.njk" }
+  ]) assert.throws(() => news.validateNote({ ...valid, data: invalid }));
+});
+
+test("months are ordered newest-first with stable year/month routes", () => {
+  const items = [fixture("2026-12-18", "older"), fixture("2027-01-02", "newer"), fixture("2027-01-01", "middle")];
+  assert.deepEqual(news.months(items).map(m => [m.label, m.url, m.items.length]), [
+    ["January 2027", "/news-for-unschoolers/2027/01/", 2],
+    ["December 2026", "/news-for-unschoolers/2026/12/", 1]
+  ]);
+});
+
+test("JSON-LD escapes closing script sequences and retains source, topic and publisher relationships", () => {
+  const item = fixture("2026-12-18", "schema");
+  const value = news.articleSchema({ url: "https://example.org", brand: "Example" },
+    item, "</script><script>", item.data.description, item.data.sources, item.data.topic_hubs);
+  assert(!value.includes("</script>"));
+  const parsed = JSON.parse(value);
+  assert.equal(parsed.headline, "</script><script>");
+  assert.equal(parsed.citation[0].url, item.data.sources[0].url);
+  assert.equal(parsed.about[0]["@id"], "https://example.org/topics/cognition/");
+  assert.equal(parsed.datePublished, "2026-12-18");
+});
+
+test("Eleventy integration: notes, monthly archives, topics, sitemap, SEO and validation", { timeout: 120000 }, () => {
+  const root = path.resolve(__dirname, "..");
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "unschool-news-test-"));
+  try {
+    for (const name of ["eleventy.config.js", "package.json", "_data", "_includes", "assets", "content", "topics", "lib", "docs", "index.md", "404.njk"]) {
+      fs.cpSync(path.join(root, name), path.join(temp, name), { recursive: true });
+    }
+    fs.symlinkSync(path.join(root, "node_modules"), path.join(temp, "node_modules"), "junction");
+    const items = [fixture("2026-12-18", "fixture-old"), fixture("2027-01-02", "fixture-new"), fixture("2027-01-01", "fixture-middle")];
+    for (const item of items) {
+      const target = path.join(temp, item.inputPath);
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      // JSON is also valid YAML; this preserves exact strings and arrays.
+      const frontmatter = Object.entries(item.data).map(([key, value]) => key + ": " + JSON.stringify(value)).join("\n");
+      fs.writeFileSync(target, "---\n" + frontmatter + "\n---\n\n## Finding\n\nFixture only.\n");
+    }
+    const command = path.join(root, "node_modules", "@11ty", "eleventy", "cmd.cjs");
+    const build = () => spawnSync(process.execPath, [command], { cwd: temp, encoding: "utf8", timeout: 100000 });
+    const built = build();
+    assert.equal(built.status, 0, built.stdout + built.stderr);
+    const read = url => fs.readFileSync(path.join(temp, "_site", url.replace(/^\//, ""), "index.html"), "utf8");
+    const landing = read(news.SECTION);
+    assert(landing.indexOf(items[1].url) < landing.indexOf(items[0].url));
+    assert(landing.includes("/news-for-unschoolers/2027/01/"));
+    const january = read("/news-for-unschoolers/2027/01/");
+    assert(january.includes(items[1].url) && january.includes(items[2].url));
+    assert(!january.includes(items[0].url));
+    assert(january.includes("January 2027 | News for Unschoolers"));
+    assert(read("/news-for-unschoolers/2026/12/").includes(items[0].url));
+    const note = read(items[1].url);
+    assert(note.includes(items[1].data.sources[0].url));
+    assert(note.includes('href="/topics/cognition/"'));
+    assert(note.includes('href="/news-for-unschoolers/2027/01/"'));
+    const schema = JSON.parse(note.match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1]);
+    assert.equal(schema.url, "https://unschoolpages.unschooldiscoveries.com" + items[1].url);
+    assert.equal(schema.datePublished, "2027-01-02");
+    assert(read("/topics/cognition/").includes(items[1].url));
+    assert(read("/start-here/what-is-unschooling/").includes("What is Unschooling") || read("/start-here/what-is-unschooling/").includes("What Is Unschooling"));
+    const sitemap = fs.readFileSync(path.join(temp, "_site/news-for-unschoolers/sitemap.xml"), "utf8");
+    assert(sitemap.includes(items[1].url) && sitemap.includes("/news-for-unschoolers/2027/01/"));
+    assert(!fs.existsSync(path.join(temp, "_site/docs/news-publishing/index.html")));
+    fs.writeFileSync(path.join(temp, items[1].inputPath), fs.readFileSync(path.join(temp, items[1].inputPath), "utf8").replace(/^sources:.*$/m, "sources: []"));
+    const rejected = build();
+    assert.notEqual(rejected.status, 0);
+    assert((rejected.stdout + rejected.stderr).includes("At least one source is required"));
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+});

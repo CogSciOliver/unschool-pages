@@ -1,0 +1,15 @@
+---
+permalink: /news-for-unschoolers/sitemap.xml
+eleventyExcludeFromCollections: true
+layout: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ site.url }}/news-for-unschoolers/</loc></url>
+  {% for month in collections.newsMonths %}
+  <url><loc>{{ site.url }}{{ month.url }}</loc></url>
+  {% endfor %}
+  {% for note in collections.newsNotes %}
+  <url><loc>{{ site.url }}{{ note.url }}</loc></url>
+  {% endfor %}
+</urlset>

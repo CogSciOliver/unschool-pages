@@ -161,6 +161,18 @@
 
         <section class="sidebar-section">
           <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+            <span class="section-title"><span class="section-icon">◇</span> News for Unschoolers</span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="sidebar-list-wrap">
+            <ul class="sidebar-list">
+              <li><a href="/news-for-unschoolers/" {% if page.url == '/news-for-unschoolers/' %}aria-current="page"{% endif %}>Research and monthly archives</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
             <span class="section-title"><span class="section-icon">▣</span> Books</span>
             <span class="arrow">›</span>
           </button>

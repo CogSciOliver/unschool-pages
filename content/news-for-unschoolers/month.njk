@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.newsMonths
+  size: 1
+  alias: month
+permalink: "{{ month.url }}"
+eleventyExcludeFromCollections: true
+eleventyComputed:
+  title: "{{ month.label }} | News for Unschoolers"
+  description: "Research and news notes for unschoolers from {{ month.label }}."
+---
+<div class="browse-layout">
+  <section class="section-hero notebook-panel">
+    <div class="stamp"><a href="/news-for-unschoolers/">News for Unschoolers</a></div>
+    <h1>{{ month.label }}</h1>
+    <p class="lede">{{ description }}</p>
+  </section>
+  <section class="section-block">
+    <h2>Research notes</h2>
+    <div class="card-grid">
+      {% for note in month.items %}{% include "partials/news-note-card.njk" %}{% endfor %}
+    </div>
+  </section>
+  <p><a href="/news-for-unschoolers/">Browse all months</a></p>
+</div>

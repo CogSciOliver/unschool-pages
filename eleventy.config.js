@@ -1,3 +1,4 @@
+const news = require("./lib/news");
 const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 
 module.exports = function (eleventyConfig) {
@@ -13,6 +14,8 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addPassthroughCopy({ assets: "assets" });
+  eleventyConfig.ignores.add("docs/**");
+  eleventyConfig.ignores.add("tests/**");
 
   /**
    * Normalize an Eleventy content item's source path.
@@ -153,6 +156,17 @@ module.exports = function (eleventyConfig) {
     }
   );
 
+  // News uses the same published Markdown and topic_hubs as other sections.
+  const getNews = (api) => getPublishableItems(api)
+    .filter(item => getContentDirectory(item) === "news-for-unschoolers");
+
+  eleventyConfig.addCollection("newsNotes", api => news.notes(getNews(api)));
+  eleventyConfig.addCollection("newsMonths", api => news.months(getNews(api)));
+  eleventyConfig.addFilter("newsDate", news.dateKey);
+  eleventyConfig.addFilter("newsMonthLabel", date => news.monthLabel(news.dateKey(date).slice(0, 7)));
+  eleventyConfig.addFilter("newsMonthUrl", date => news.SECTION + news.dateKey(date).slice(0, 7).replace("-", "/") + "/");
+  eleventyConfig.addFilter("researchSchema", news.articleSchema);
+
   /**
    * Independent reusable bonus content.
    *
@@ -262,6 +276,7 @@ module.exports = function (eleventyConfig) {
         "stories": "Stories",
         "rabbit-holes": "Rabbit Holes",
         "books": "Books",
+        "news-for-unschoolers": "News for Unschoolers",
         "unschooling-pta": "Unschooling PTA",
         "creator-danii-oliver": "Danii Oliver",
         "bonus": "Bonus Content",
