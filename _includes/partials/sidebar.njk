@@ -65,30 +65,12 @@
         {% else %}
         <section class="sidebar-section">
           <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
-            <span class="section-title"><span class="section-icon">◆</span>The Creator's Pages</span>
+            <span class="section-title"><span class="section-icon">◇</span> News for Unschoolers</span>
             <span class="arrow">›</span>
           </button>
           <div class="sidebar-list-wrap">
             <ul class="sidebar-list">
-              {# <li><a href="/creator-danii-oliver/" {% if page.url=='/creator-danii-oliver/' %}aria-current="page" {% endif %}>Letter from the Author</a></li> #}
-              <li>
-                <a href="/creator-danii-oliver/manifesto/"
-                  {% if page.url=='/creator-danii-oliver/manifesto/' %}
-                  aria-current="page"
-                  {% endif %}>Manifesto</a>
-              </li>
-              <li>
-                <a href="/creator-danii-oliver/authors-prologue/"
-                  {% if page.url=='/creator-danii-oliver/authors-prologue/' %}
-                  aria-current="page"
-                  {% endif %}>Prologue</a>
-              </li>
-              <li>
-                <a href="/creator-danii-oliver/universe/"
-                  {% if page.url=='/creator-danii-oliver/universe/' %}
-                  aria-current="page"
-                  {% endif %}>Universe</a>
-              </li>
+              <li><a href="/news-for-unschoolers/" {% if page.url == '/news-for-unschoolers/' %}aria-current="page"{% endif %}>Research and monthly archives</a></li>
             </ul>
           </div>
         </section>
@@ -161,12 +143,12 @@
 
         <section class="sidebar-section">
           <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
-            <span class="section-title"><span class="section-icon">◇</span> News for Unschoolers</span>
+            <span class="section-title"><span class="section-icon">♥</span> Unschooling PTA</span>
             <span class="arrow">›</span>
           </button>
           <div class="sidebar-list-wrap">
             <ul class="sidebar-list">
-              <li><a href="/news-for-unschoolers/" {% if page.url == '/news-for-unschoolers/' %}aria-current="page"{% endif %}>Research and monthly archives</a></li>
+              <li><a href="/unschooling-pta/" {% if page.url=='/unschooling-pta/' %}aria-current="page" {% endif %}>Overview</a></li>
             </ul>
           </div>
         </section>
@@ -185,24 +167,42 @@
 
         <section class="sidebar-section">
           <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
-            <span class="section-title"><span class="section-icon">♥</span> Unschooling PTA</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/unschooling-pta/" {% if page.url=='/unschooling-pta/' %}aria-current="page" {% endif %}>Overview</a></li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
             <span class="section-title"><span class="section-icon">◇</span> Glossary</span>
             <span class="arrow">›</span>
           </button>
           <div class="sidebar-list-wrap">
             <ul class="sidebar-list">
               <li><a href="/glossary/" {% if page.url=='/glossary/' %}aria-current="page" {% endif %}>Field Lexicon</a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="sidebar-section">
+          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+            <span class="section-title"><span class="section-icon">◆</span>The Creator's Pages</span>
+            <span class="arrow">›</span>
+          </button>
+          <div class="sidebar-list-wrap">
+            <ul class="sidebar-list">
+              {# <li><a href="/creator-danii-oliver/" {% if page.url=='/creator-danii-oliver/' %}aria-current="page" {% endif %}>Letter from the Author</a></li> #}
+              <li>
+                <a href="/creator-danii-oliver/manifesto/"
+                  {% if page.url=='/creator-danii-oliver/manifesto/' %}
+                  aria-current="page"
+                  {% endif %}>Manifesto</a>
+              </li>
+              <li>
+                <a href="/creator-danii-oliver/authors-prologue/"
+                  {% if page.url=='/creator-danii-oliver/authors-prologue/' %}
+                  aria-current="page"
+                  {% endif %}>Prologue</a>
+              </li>
+              <li>
+                <a href="/creator-danii-oliver/universe/"
+                  {% if page.url=='/creator-danii-oliver/universe/' %}
+                  aria-current="page"
+                  {% endif %}>Universe</a>
+              </li>
             </ul>
           </div>
         </section>
