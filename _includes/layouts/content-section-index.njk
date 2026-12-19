@@ -21,15 +21,18 @@ layout: layouts/base.njk
     {% endif %}
   </section>
 
-  {% if posts.length %}
+  {% if posts.length or featured_url %}
 
     {% set newest = posts[0] %}
+    {% if featured_url %}
+      {% set newest = { url: featured_url, data: { title: featured_title, description: featured_description, format: item_label } } %}
+    {% endif %}
     {% set newestBonus = collections.bonusContent | bonusFor(newest.data.bonus) %}
 
     <section class="section-block">
 
       <div class="section-heading">
-        <div class="stamp">Most Recent</div>
+        <div class="stamp">{% if featured_url %}Featured{% else %}Most Recent{% endif %}</div>
         <h2>{{ featured_heading or "Fresh from the notebook" }}</h2>
       </div>
 
@@ -39,7 +42,7 @@ layout: layouts/base.njk
           {{ newest.data.format or item_label or "Post" }}
         </div>
 
-        <span class="hub-badge">New!</span>
+        {% if not featured_url %}<span class="hub-badge">New!</span>{% endif %}
 
         <h2>
           <a href="{{ newest.url }}">
@@ -70,7 +73,7 @@ layout: layouts/base.njk
     </section>
 
 
-    {% if posts.length > 1 %}
+    {% if posts.length > 1 or (featured_url and posts.length) %}
 
       <section class="section-block">
 
@@ -88,7 +91,7 @@ layout: layouts/base.njk
 
           {% for post in posts %}
 
-            {% if not loop.first %}
+            {% if post.url != newest.url %}
 
               {% set attachedBonus = collections.bonusContent | bonusFor(post.data.bonus) %}
 
