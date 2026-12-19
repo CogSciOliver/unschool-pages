@@ -33,6 +33,11 @@
         {% if navigation and navigation.sections and navigation.sections.length %}
         {% for group in navigation.sections %}
         <section class="sidebar-section">
+          {% if group.items.length == 1 %}
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="{{ group.items[0].url }}" {% if page.url == group.items[0].url %}aria-current="page"{% endif %}>
+            <span class="section-title">{% if group.icon %}<span class="section-icon">{{ group.icon }}</span>{% endif %} {{ group.title }}</span>
+          </a>
+          {% else %}
           <button
             class="sidebar-section-toggle"
             type="button"
@@ -60,19 +65,14 @@
               {% endfor %}
             </ul>
           </div>
+          {% endif %}
         </section>
         {% endfor %}
         {% else %}
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/news-for-unschoolers/" {% if page.url == '/news-for-unschoolers/' %}aria-current="page"{% endif %}>
             <span class="section-title"><span class="section-icon">◇</span> News for Unschoolers</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/news-for-unschoolers/" {% if page.url == '/news-for-unschoolers/' %}aria-current="page"{% endif %}>Research and monthly archives</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
@@ -94,87 +94,45 @@
         </section>
 
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/unschooling/" {% if page.url=='/unschooling/' %}aria-current="page" {% endif %}>
             <span class="section-title"><span class="section-icon">└</span> Unschooling Basics</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/unschooling/" {% if page.url=='/unschooling/' %}aria-current="page" {% endif %}>Overview</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/deschooling-lab/" {% if page.url=='/deschooling-lab/' %}aria-current="page" {% endif %}>
             <span class="section-title"><span class="section-icon">✎</span>Deschooling Lab</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/deschooling-lab/" {% if page.url=='/deschooling-lab/' %}aria-current="page" {% endif %}>Overview</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/stories/" {% if page.url=='/stories/' %}aria-current="page" {% endif %}>
             <span class="section-title"><span class="section-icon">☁</span> Stories</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/stories/" {% if page.url=='/stories/' %}aria-current="page" {% endif %}>Overview</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/rabbit-holes/" {% if page.url=='/rabbit-holes/' %}aria-current="page" {% endif %}>
             <span class="section-title"><span class="section-icon">◎</span> Rabbit Holes</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/rabbit-holes/" {% if page.url=='/rabbit-holes/' %}aria-current="page" {% endif %}>Overview</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/unschooling-pta/" {% if page.url=='/unschooling-pta/' %}aria-current="page" {% endif %}>
             <span class="section-title"><span class="section-icon">♥</span> Unschooling PTA</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/unschooling-pta/" {% if page.url=='/unschooling-pta/' %}aria-current="page" {% endif %}>Overview</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/books/" {% if page.url=='/books/' %}aria-current="page" {% endif %}>
             <span class="section-title"><span class="section-icon">▣</span> Books</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/books/" {% if page.url=='/books/' %}aria-current="page" {% endif %}>Overview</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
-          <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/glossary/" {% if page.url=='/glossary/' %}aria-current="page" {% endif %}>
             <span class="section-title"><span class="section-icon">◇</span> Glossary</span>
-            <span class="arrow">›</span>
-          </button>
-          <div class="sidebar-list-wrap">
-            <ul class="sidebar-list">
-              <li><a href="/glossary/" {% if page.url=='/glossary/' %}aria-current="page" {% endif %}>Field Lexicon</a></li>
-            </ul>
-          </div>
+          </a>
         </section>
 
         <section class="sidebar-section">
