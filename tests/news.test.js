@@ -118,14 +118,21 @@ test("Eleventy integration: notes, monthly archives, topics, sitemap, SEO and va
     assert(ama.includes('href="' + methodUrl + '"'));
     assert(ama.includes('href="https://substack.com/@savorstudies"'));
     assert(ama.includes('href="' + base + amaUrl + '"'));
-    assert(read("/ama/").includes(amaUrl));
+    const worldschoolingUrl = "/ama/worldschooling-with-kids-in-the-united-states/";
+    const amaIndex = read("/ama/");
+    const featuredCard = amaIndex.match(/<article class="post-card notebook-panel is-featured">([\s\S]*?)<\/article>/)?.[1];
+    assert(featuredCard?.includes('href="' + amaUrl + '"'), "Original AMA must stay featured");
+    assert(!featuredCard.includes(worldschoolingUrl));
+    assert(amaIndex.includes('href="' + worldschoolingUrl + '"'));
+    assert(read(worldschoolingUrl).includes('href="' + base + worldschoolingUrl + '"'));
+    assert(read("/topics/worldschooling/").includes(worldschoolingUrl));
     assert(read("/topics/faq/").includes(amaUrl));
     assert(read("/creator-danii-oliver/manifesto/").includes('href="' + methodUrl + '"'));
     assert(read(methodUrl).includes('href="' + base + methodUrl + '"'));
     const siteSitemap = fs.readFileSync(path.join(temp, "_site/sitemap.xml"), "utf8");
     const locations = Array.from(siteSitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
     assert.equal(locations.length, new Set(locations).size);
-    for (const url of ["/", "/ama/", amaUrl, methodUrl, "/topics/faq/", items[1].url, "/news-for-unschoolers/2027/01/"]) {
+    for (const url of ["/", "/ama/", amaUrl, worldschoolingUrl, methodUrl, "/topics/faq/", "/topics/worldschooling/", items[1].url, "/news-for-unschoolers/2027/01/"]) {
       assert(locations.includes(base + url), "Missing sitemap entry: " + url);
     }
     assert(!locations.includes(base + "/404.html"));
