@@ -59,7 +59,7 @@ test("Eleventy integration: notes, monthly archives, topics, sitemap, SEO and va
   const root = path.resolve(__dirname, "..");
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "unschool-news-test-"));
   try {
-    for (const name of ["eleventy.config.js", "package.json", "_data", "_includes", "assets", "content", "topics", "lib", "docs", "index.md", "404.njk"]) {
+    for (const name of ["eleventy.config.js", "package.json", "_data", "_includes", "assets", "content", "topics", "lib", "docs", "index.md", "404.njk", "sitemap.njk", "robots.njk"]) {
       fs.cpSync(path.join(root, name), path.join(temp, name), { recursive: true });
     }
     fs.symlinkSync(path.join(root, "node_modules"), path.join(temp, "node_modules"), "junction");
@@ -93,6 +93,27 @@ test("Eleventy integration: notes, monthly archives, topics, sitemap, SEO and va
     assert.equal(schema.datePublished, "2027-01-02");
     assert(read("/topics/cognition/").includes(items[1].url));
     assert(read("/start-here/what-is-unschooling/").includes("What is Unschooling") || read("/start-here/what-is-unschooling/").includes("What Is Unschooling"));
+    const amaUrl = "/ama/what-changed-the-way-you-thought-about-learning/";
+    const methodUrl = "/5-ease-methodology/";
+    const base = "https://unschoolpages.unschooldiscoveries.com";
+    const ama = read(amaUrl);
+    assert(ama.includes('href="' + methodUrl + '"'));
+    assert(ama.includes('href="https://substack.com/@savorstudies"'));
+    assert(ama.includes('href="' + base + amaUrl + '"'));
+    assert(read("/ama/").includes(amaUrl));
+    assert(read("/topics/faq/").includes(amaUrl));
+    assert(read("/creator-danii-oliver/manifesto/").includes('href="' + methodUrl + '"'));
+    assert(read(methodUrl).includes('href="' + base + methodUrl + '"'));
+    const siteSitemap = fs.readFileSync(path.join(temp, "_site/sitemap.xml"), "utf8");
+    const locations = Array.from(siteSitemap.matchAll(/<loc>([^<]+)<\/loc>/g), m => m[1]);
+    assert.equal(locations.length, new Set(locations).size);
+    for (const url of ["/", "/ama/", amaUrl, methodUrl, "/topics/faq/", items[1].url, "/news-for-unschoolers/2027/01/"]) {
+      assert(locations.includes(base + url), "Missing sitemap entry: " + url);
+    }
+    assert(!locations.includes(base + "/404.html"));
+    assert(!locations.includes(base + "/sitemap.xml"));
+    const robots = fs.readFileSync(path.join(temp, "_site/robots.txt"), "utf8");
+    assert(robots.includes("Sitemap: " + base + "/sitemap.xml"));
     const sitemap = fs.readFileSync(path.join(temp, "_site/news-for-unschoolers/sitemap.xml"), "utf8");
     assert(sitemap.includes(items[1].url) && sitemap.includes("/news-for-unschoolers/2027/01/"));
     assert(!fs.existsSync(path.join(temp, "_site/docs/news-publishing/index.html")));

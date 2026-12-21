@@ -156,6 +156,21 @@ module.exports = function (eleventyConfig) {
     }
   );
 
+  // Gather canonical, indexable HTML routes without adding section indexes
+  // to the published article collection. Include paginated discovery routes.
+  eleventyConfig.addFilter("sitemapUrls", (items, hubs, months) => {
+    const urls = new Set();
+    for (const item of items || []) {
+      if (item.url && item.url.startsWith("/") && item.url.endsWith("/") &&
+          !item.data?.noindex) {
+        urls.add(item.url);
+      }
+    }
+    for (const hub of hubs || []) urls.add(`/topics/${hub.slug}/`);
+    for (const month of months || []) urls.add(month.url);
+    return [...urls].sort();
+  });
+
   // News uses the same published Markdown and topic_hubs as other sections.
   const getNews = (api) => getPublishableItems(api)
     .filter(item => getContentDirectory(item) === "news-for-unschoolers");
@@ -277,6 +292,7 @@ module.exports = function (eleventyConfig) {
         "rabbit-holes": "Rabbit Holes",
         "books": "Books",
         "news-for-unschoolers": "News for Unschoolers",
+        "ama": "Ask Danii (AMA)",
         "unschooling-pta": "Unschooling PTA",
         "creator-danii-oliver": "Danii Oliver",
         "bonus": "Bonus Content",

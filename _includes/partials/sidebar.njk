@@ -76,6 +76,12 @@
         </section>
 
         <section class="sidebar-section">
+          <a class="sidebar-section-toggle" style="text-decoration: none; color: inherit;" href="/ama/" {% if page.url == '/ama/' %}aria-current="page"{% endif %}>
+            <span class="section-title"><span class="section-icon">?</span> Ask Danii (AMA)</span>
+          </a>
+        </section>
+
+        <section class="sidebar-section">
           <button class="sidebar-section-toggle" type="button" onclick="toggleSection(this)" aria-expanded="true">
             <span class="section-title"><span class="section-icon">✦</span> Start Here</span>
             <span class="arrow">›</span>

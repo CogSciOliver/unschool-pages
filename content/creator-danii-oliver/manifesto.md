@@ -96,7 +96,7 @@ Memoir.
 Documentation.
 Discovery.
 The lifelong learning journey.
-The phases of [The 5 Ease Methodology](/start-here).
+The phases of [The 5 Ease Methodology](/5-ease-methodology/).
 The making of a cultural record.
 The early fragments of a future documentary or docu-series.
 A living archive for those who need not instructions, but insight, witness, and the feeling of not being alone.

@@ -56,6 +56,8 @@ The notebook behind the universe, where ideas, field notes, observations, and be
 
 Under the umbrella of Encouragement, a way of understanding growth, learning, and living through five unfolding phases of ease, awareness, and becoming.
 
+[Read The 5 Ease Methodology](/5-ease-methodology/).
+
 ## Witness
 
 To notice, observe, and honor what is happening without rushing to control or explain it away.

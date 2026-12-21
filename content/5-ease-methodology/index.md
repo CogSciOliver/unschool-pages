@@ -2,7 +2,7 @@
 layout: layouts/section.njk
 title: "The 5 Ease Methodology"
 permalink: /5-ease-methodology/
-description: "A calm mental focus for families exploring unschooling."
+description: "Danii Oliver’s 5 Ease Methodology is a parental guide to recognizing and facilitating functional development through Environment, Exposure, Engagement, Experimentation, and Endeavor."
 ---
 
 ## Environment

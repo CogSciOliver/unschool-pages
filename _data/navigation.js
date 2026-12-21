@@ -1,5 +1,6 @@
 module.exports = [
   { key: "news-for-unschoolers", title: "News for Unschoolers", url: "/news-for-unschoolers/", icon: "◇" },
+  { key: "ama", title: "Ask Danii (AMA)", url: "/ama/", icon: "?" },
   { key: "start-here", title: "Start Here", url: "/start-here/", icon: "✦" },
   { key: "unschooling", title: "Unschooling Basics", url: "/unschooling/", icon: "◎" },
   { key: "lab", title: "Deschooling Lab", url: "/deschooling-lab/", icon: "✎" },
