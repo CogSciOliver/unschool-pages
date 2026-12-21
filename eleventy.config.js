@@ -156,19 +156,16 @@ module.exports = function (eleventyConfig) {
     }
   );
 
-  // Gather canonical, indexable HTML routes without adding section indexes
-  // to the published article collection. Include paginated discovery routes.
-  eleventyConfig.addFilter("sitemapUrls", (items, hubs, months) => {
-    const urls = new Set();
-    for (const item of items || []) {
-      if (item.url && item.url.startsWith("/") && item.url.endsWith("/") &&
-          !item.data?.noindex) {
-        urls.add(item.url);
-      }
+  // Use the complete rendered route inventory, not a hand-maintained list of
+  // sections or collections. A full build must finish with discovery artifacts.
+  eleventyConfig.on("eleventy.after", ({ results, directories, outputMode, incremental, runMode }) => {
+    if (outputMode !== "fs") return;
+    if (incremental) {
+      if (runMode === "build") throw new Error("Discovery requires a full production build.");
+      return; // Development watch previews can be incremental.
     }
-    for (const hub of hubs || []) urls.add(`/topics/${hub.slug}/`);
-    for (const month of months || []) urls.add(month.url);
-    return [...urls].sort();
+    const { writeDiscovery } = require("./lib/discovery");
+    writeDiscovery(results, directories.output, require("./_data/site").url);
   });
 
   // News uses the same published Markdown and topic_hubs as other sections.

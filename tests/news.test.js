@@ -5,6 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 const news = require("../lib/news");
+const discovery = require("../lib/discovery");
 
 function fixture(day, slug, title = "Fixture note") {
   const url = "/news-for-unschoolers/" + day.slice(0, 7).replace("-", "/") + "/" + day.slice(8) + "/" + slug + "/";
@@ -55,11 +56,28 @@ test("JSON-LD escapes closing script sequences and retains source, topic and pub
   assert.equal(parsed.datePublished, "2026-12-18");
 });
 
+test("discovery inventory includes canonical HTML only and rejects broken canonicals", () => {
+  const origin = "https://example.org";
+  const page = (url, extra = "", canonical = origin + url) => ({
+    url, outputPath: url === "/404.html" ? "_site/404.html" : "_site" + url + "index.html",
+    content: '<head><link rel="canonical" href="' + canonical + '">' + extra + '</head>'
+  });
+  const home = page("/");
+  assert.deepEqual(discovery.indexableUrls([
+    home, page("/new/"), page("/private/", '<meta content="noindex, follow" name="robots">'),
+    page("/404.html"), { url: "/robots.txt", outputPath: "_site/robots.txt", content: "" }
+  ], origin), [origin + "/", origin + "/new/"]);
+  assert.throws(() => discovery.indexableUrls([home, page("/bad/", "", origin + "/wrong/")], origin), /canonical URL/);
+  assert.throws(() => discovery.indexableUrls([home, home], origin), /Duplicate rendered route/);
+  assert.throws(() => discovery.indexableUrls([page("/new/")], origin), /homepage/);
+  assert(discovery.renderSitemap([origin + "/a&b/"]).includes("/a&amp;b/"));
+});
+
 test("Eleventy integration: notes, monthly archives, topics, sitemap, SEO and validation", { timeout: 120000 }, () => {
   const root = path.resolve(__dirname, "..");
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "unschool-news-test-"));
   try {
-    for (const name of ["eleventy.config.js", "package.json", "_data", "_includes", "assets", "content", "topics", "lib", "docs", "index.md", "404.njk", "sitemap.njk", "robots.njk"]) {
+    for (const name of ["eleventy.config.js", "package.json", "_data", "_includes", "assets", "content", "topics", "lib", "docs", "index.md", "404.njk", "robots.njk"]) {
       fs.cpSync(path.join(root, name), path.join(temp, name), { recursive: true });
     }
     fs.symlinkSync(path.join(root, "node_modules"), path.join(temp, "node_modules"), "junction");
@@ -117,7 +135,45 @@ test("Eleventy integration: notes, monthly archives, topics, sitemap, SEO and va
     const sitemap = fs.readFileSync(path.join(temp, "_site/news-for-unschoolers/sitemap.xml"), "utf8");
     assert(sitemap.includes(items[1].url) && sitemap.includes("/news-for-unschoolers/2027/01/"));
     assert(!fs.existsSync(path.join(temp, "_site/docs/news-publishing/index.html")));
-    fs.writeFileSync(path.join(temp, items[1].inputPath), fs.readFileSync(path.join(temp, items[1].inputPath), "utf8").replace(/^sources:.*$/m, "sources: []"));
+    // A new route family is discovered with no changes to the sitemap generator.
+    const generated = path.join(temp, "fixture-generated.njk");
+    const excluded = path.join(temp, "fixture-noindex.njk");
+    fs.writeFileSync(generated, [
+      "---", "layout: layouts/base.njk", "title: New route family",
+      "items: [alpha, beta]", "pagination:", "  data: items", "  size: 1",
+      "  alias: item", 'permalink: "/fixture-generated/{{ item }}/"',
+      "eleventyExcludeFromCollections: true", "---", "<p>Fixture.</p>"
+    ].join("\n"));
+    fs.writeFileSync(excluded, [
+      "---", "layout: layouts/base.njk", "title: Excluded", "permalink: /fixture-noindex/",
+      "noindex: true", "eleventyExcludeFromCollections: true", "---", "<p>Fixture.</p>"
+    ].join("\n"));
+    const added = build();
+    assert.equal(added.status, 0, added.stdout + added.stderr);
+    const rootSitemap = () => fs.readFileSync(path.join(temp, "_site/sitemap.xml"), "utf8");
+    for (const route of ["/fixture-generated/alpha/", "/fixture-generated/beta/"]) {
+      assert(rootSitemap().includes(base + route), "Generated route omitted: " + route);
+    }
+    assert(read("/fixture-noindex/").includes('content="noindex, follow"'));
+    assert(!rootSitemap().includes(base + "/fixture-noindex/"));
+    fs.unlinkSync(generated);
+    fs.unlinkSync(excluded);
+    for (const item of items.filter(item => item.date.getUTCFullYear() === 2027)) {
+      fs.unlinkSync(path.join(temp, item.inputPath));
+    }
+    const removed = build();
+    assert.equal(removed.status, 0, removed.stdout + removed.stderr);
+    for (const route of ["/fixture-generated/alpha/", "/fixture-generated/beta/", items[1].url, "/news-for-unschoolers/2027/01/"]) {
+      assert(!rootSitemap().includes(base + route), "Removed route retained: " + route);
+    }
+    // A route bypassing the canonical layout fails the production build.
+    const invalidRoute = path.join(temp, "fixture-invalid.njk");
+    fs.writeFileSync(invalidRoute, "---\nlayout: false\npermalink: /fixture-invalid/\n---\n<html><head></head><body>Fixture</body></html>");
+    const invalid = build();
+    assert.notEqual(invalid.status, 0);
+    assert((invalid.stdout + invalid.stderr).includes("Missing or mismatched canonical URL"));
+    fs.unlinkSync(invalidRoute);
+    fs.writeFileSync(path.join(temp, items[0].inputPath), fs.readFileSync(path.join(temp, items[0].inputPath), "utf8").replace(/^sources:.*$/m, "sources: []"));
     const rejected = build();
     assert.notEqual(rejected.status, 0);
     assert((rejected.stdout + rejected.stderr).includes("At least one source is required"));

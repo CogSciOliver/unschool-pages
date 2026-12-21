@@ -10,6 +10,6 @@ layout: false
   <url><loc>{{ site.url }}{{ month.url }}</loc></url>
   {% endfor %}
   {% for note in collections.newsNotes %}
-  <url><loc>{{ site.url }}{{ note.url }}</loc></url>
+  {% if not note.data.noindex %}<url><loc>{{ site.url }}{{ note.url }}</loc></url>{% endif %}
   {% endfor %}
 </urlset>

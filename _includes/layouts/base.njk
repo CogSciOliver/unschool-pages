@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if title %}{{ title | escape }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ (description or site.description) | escape }}">
+  {% if noindex %}<meta name="robots" content="noindex, follow">{% endif %}
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta property="og:title" content="{% if title %}{{ title | escape }} | {% endif %}{{ site.title }}">
   <meta property="og:description" content="{{ (description or site.description) | escape }}">
