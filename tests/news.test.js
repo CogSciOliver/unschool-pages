@@ -95,7 +95,20 @@ test("Eleventy integration: notes, monthly archives, topics, sitemap, SEO and va
     assert.equal(built.status, 0, built.stdout + built.stderr);
     const read = url => fs.readFileSync(path.join(temp, "_site", url.replace(/^\//, ""), "index.html"), "utf8");
     const landing = read(news.SECTION);
-    assert(landing.indexOf(items[1].url) < landing.indexOf(items[0].url));
+    // The landing page lists only the six newest notes; older fixtures can
+    // legitimately appear only in their monthly archive as real notes accumulate.
+    const expectedLatest = fs.readdirSync(path.join(temp, "content/news-for-unschoolers/notes"))
+      .map(name => name.match(/^(\d{4}-\d{2}-\d{2})-([a-z0-9-]+)\.md$/))
+      .filter(Boolean)
+      .map(([, day, slug]) => ({ day, url: news.SECTION + day.replaceAll("-", "/") + "/" + slug + "/" }))
+      .sort((a, b) => b.day.localeCompare(a.day) || a.url.localeCompare(b.url))
+      .slice(0, 6)
+      .map(item => item.url);
+    const actualLatest = Array.from(
+      landing.matchAll(/<h3><a href="(\/news-for-unschoolers\/\d{4}\/\d{2}\/\d{2}\/[a-z0-9-]+\/)">/g),
+      match => match[1]
+    );
+    assert.deepEqual(actualLatest, expectedLatest, "Landing page must show exactly the six newest available notes in order");
     assert(landing.includes("/news-for-unschoolers/2027/01/"));
     const january = read("/news-for-unschoolers/2027/01/");
     assert(january.includes(items[1].url) && january.includes(items[2].url));
