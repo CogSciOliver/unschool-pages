@@ -98,8 +98,8 @@
   color: var(--color-muted);
 }
 
-/* The first heading and takeaway are the editorial lead.
-   Preserve the authored heading and all source text. */
+/* The first heading and takeaway are the editorial lead, not a decorative
+   panel. Preserve the authored heading and all source text. */
 .research-note .article-body > h2:first-of-type {
   margin-top: 0;
   padding-top: 1rem;
@@ -265,49 +265,4 @@
   .news-browse {
     gap: 1.25rem;
   }
-}
-
-/* A little notebook character, without putting decoration behind the prose. */
-.research-note {
-  border-top: 3px solid var(--color-primary);
-}
-
-.news-section-link {
-  padding: 0.2rem 0.5rem;
-  background: var(--color-primary-soft);
-  border-radius: 4px;
-}
-
-.research-note .article-body > h2,
-.news-browse .section-block > h2 {
-  font-family: var(--font-handwriting);
-  color: var(--color-primary);
-  font-size: clamp(1.4rem, 3vw, 1.65rem);
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.research-note .article-body > h2::after,
-.news-browse .section-block > h2::after {
-  content: "";
-  display: block;
-  width: 2.75rem;
-  height: 3px;
-  margin-top: 0.25rem;
-  background: var(--color-highlight);
-  border-radius: 2px;
-}
-
-.news-browse .news-hero {
-  border-bottom: 2px solid var(--color-border-strong);
-  padding-bottom: 1rem;
-}
-
-.news-note-card {
-  border-inline-start: 3px solid var(--color-border-strong);
-}
-
-.news-note-card:hover,
-.news-note-card:focus-within {
-  border-inline-start-color: var(--color-primary);
 }
