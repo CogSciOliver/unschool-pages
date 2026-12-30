@@ -1,0 +1,268 @@
+/* News for Unschoolers: an editorial reading surface within the notebook Hub.
+   These rules are scoped to the news templates; other sections keep their
+   existing notebook vocabulary and theme tokens. */
+
+.research-note {
+  width: min(100%, 46rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.research-note .article-header {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.news-section-link {
+  width: fit-content;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-underline-offset: 0.18em;
+}
+
+.research-note h1,
+.research-note h2,
+.research-note h3,
+.research-note h4,
+.news-browse h1,
+.news-browse h2,
+.news-browse h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: normal;
+  background: none;
+  border-radius: 0;
+}
+
+.research-note h1,
+.news-browse h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.16;
+}
+
+.research-note h2,
+.news-browse h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.research-note h3,
+.research-note h4 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.research-note .card-meta,
+.news-note-card .card-meta {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.research-note .article-body {
+  display: block;
+}
+
+.research-note p,
+.research-note li {
+  font-size: inherit;
+  line-height: 1.6;
+}
+
+.research-note p {
+  margin: 0 0 1rem;
+}
+
+.research-note .article-body > p:first-child:has(> em:only-child) {
+  margin: 0 0 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* The first heading and takeaway are the editorial lead, not a decorative
+   panel. Preserve the authored heading and all source text. */
+.research-note .article-body > h2:first-of-type {
+  margin-top: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.research-note ul,
+.research-note ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.research-note li + li {
+  margin-top: 0.25rem;
+}
+
+.research-note .article-body blockquote {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+}
+
+.research-note .article-body blockquote p {
+  margin: 0;
+  font: inherit;
+  line-height: 1.6 !important;
+  letter-spacing: normal;
+}
+
+.research-note code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+  line-height: inherit;
+}
+
+.research-note pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.research-note figure {
+  margin-inline: 0;
+}
+
+.research-note a,
+.news-browse a {
+  text-underline-offset: 0.18em;
+}
+
+.research-note a:focus-visible,
+.news-browse a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.research-note .article-divider {
+  height: 0;
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--color-border-strong);
+  opacity: 1;
+}
+
+.research-note .article-divider::before {
+  content: none;
+}
+
+.research-note > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Landing page and monthly archive share the same compact typography. */
+.news-browse {
+  gap: 1.5rem;
+}
+
+.news-browse .news-hero {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.news-browse .news-hero p,
+.news-browse > p,
+.news-browse .section-block > p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.news-browse .news-hero p {
+  max-width: 65ch;
+}
+
+.news-browse .section-block {
+  gap: 0.75rem;
+}
+
+.news-browse .section-block > h2 {
+  margin: 0;
+}
+
+.news-browse .card-grid {
+  gap: 0.75rem;
+}
+
+.news-note-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1rem;
+  box-shadow: none;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.news-note-card h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.35;
+}
+
+.news-note-card h3 a {
+  color: var(--color-text);
+}
+
+.news-note-card p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.news-browse .path-list {
+  margin-top: 0;
+  gap: 0.5rem;
+}
+
+.news-browse .path-list a {
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  /* Offset the shell's existing 1rem gutter so the article owns the single
+     20px reading gutter, rather than doubling it with panel padding. */
+  .article-layout--news {
+    margin: -1rem -1rem 0;
+  }
+
+  .research-note {
+    width: 100%;
+    padding: 1.25rem;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .research-note h1,
+  .news-browse h1 {
+    font-size: clamp(1.75rem, 5vw, 2rem);
+  }
+
+  .research-note h2,
+  .news-browse h2 {
+    font-size: 1.25rem;
+  }
+
+  .news-browse {
+    gap: 1.25rem;
+  }
+}
