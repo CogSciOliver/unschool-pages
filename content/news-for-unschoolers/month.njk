@@ -10,9 +10,9 @@ eleventyComputed:
   title: "{{ month.label }} | News for Unschoolers"
   description: "Research and news notes for unschoolers from {{ month.label }}."
 ---
-<div class="browse-layout">
-  <section class="section-hero notebook-panel">
-    <div class="stamp"><a href="/news-for-unschoolers/">News for Unschoolers</a></div>
+<div class="browse-layout news-browse">
+  <section class="section-hero news-hero">
+    <a class="news-section-link" href="/news-for-unschoolers/">News for Unschoolers</a>
     <h1>{{ month.label }}</h1>
     <p class="lede">{{ description }}</p>
   </section>
