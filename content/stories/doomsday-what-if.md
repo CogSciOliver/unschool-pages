@@ -11,8 +11,6 @@ topic_hubs: ["short-stories"]
 
 ![Four women in superhero cosplay pose triumphantly over a defeated Doom cosplayer in a staged scene.](/assets/images/doomsday-cosplay.webp)
 
-*An unofficial fan-fiction scenario. The poster is an AI-generated cosplay concept, not an official Marvel image.*
-
 What if there were no other Avengers coming to save the day? What if the fate of the multiverse rested in the hands of four Black women?
 
 Storm. Ironheart. Black Panther. Photon.
