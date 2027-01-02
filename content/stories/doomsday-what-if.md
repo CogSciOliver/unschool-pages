@@ -65,10 +65,14 @@ No reinforcements. No last-minute rescue. No one else.
 
 ## The What If…?
 
-What makes these four such a formidable team isn't simply the amount of power each possesses. It's what becomes possible when their different abilities and ways of thinking come together.
+First and foremost, put some respect on Storm's name. Ask someone to name an X-Man off the top of their head. Storm! The goddess. The Omega-level mutant. The GOAT. She's the Michael Jordan, the Michael Jackson of superheroes. She needs no introduction.
 
-Doom's greatest miscalculation was assuming he had to be defeated by someone more powerful than himself.
+Then there is Shuri, a scientific genius and the Black Panther. Riri Williams, Ironheart, an engineering prodigy capable of turning her own imagination into extraordinary technology. And Monica Rambeau, who can transform into and manipulate energy itself.
 
-He had to be outthought by four people working together.
+Each is a powerhouse in her own right. Now imagine the sheer magnitude of their combined power, intellect and creativity directed at a single opponent.
+
+Doom's greatest miscalculation was thinking he could stand against them.
+
+This wasn't an underdog story. This was a clash of titans. And Doom was outclassed.
 
 **What would your Doomsday team look like?**
