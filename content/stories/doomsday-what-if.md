@@ -11,7 +11,7 @@ topic_hubs: ["short-stories"]
 
 ![Four women in superhero cosplay pose triumphantly over a defeated Doom cosplayer in a staged scene.](/assets/images/doomsday-cosplay.webp)
 
-What if there were no other Avengers coming to save the day? What if the fate of the multiverse rested in the hands of four Black women?
+What if there were no teams coming to save the day? What if Earth's most powerful and most intelligent came together and, with their wit and power to manipulate energy itself, stepped up to the plate?
 
 Storm. Ironheart. Black Panther. Photon.
 
