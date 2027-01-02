@@ -69,7 +69,7 @@ First and foremost, put some respect on Storm's name. Ask someone to name an X-M
 
 Then there is Shuri, a scientific genius and the Black Panther. Riri Williams, Ironheart, an engineering prodigy capable of turning her own imagination into extraordinary technology. And Monica Rambeau, who can transform into and manipulate energy itself.
 
-Each is a powerhouse in her own right. Now imagine the sheer magnitude of their combined power, intellect and creativity directed at a single opponent.
+Each is a powerhouse in her own right. What makes this What If…? so exciting? It's what becomes possible when their different abilities and ways of thinking come together.
 
 Doom's greatest miscalculation was thinking he could stand against them.
 
