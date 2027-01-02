@@ -59,7 +59,7 @@ He could no longer do both.
 
 The machine shut down. The worlds began to separate. Doom's claim to the multiverse was gone.
 
-Four women stood victorious.
+The mighty heroes stood victorious. Never faltering. Never doubting. As the very fabric of existence threatened to unravel, their unwavering focus and ingenuity won the day.
 
 No reinforcements. No last-minute rescue. No one else.
 
