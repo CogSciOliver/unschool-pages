@@ -13,7 +13,7 @@ topic_hubs: ["short-stories"]
 
 What if there were no teams coming to save the day? What if Earth's most powerful and most intelligent came together and, with their wit and power to manipulate energy itself, stepped up to the plate?
 
-Storm. Ironheart. Black Panther. Photon.
+Storm. Ironheart. Black Panther. Monica Rambeau.
 
 Two technological geniuses, a woman who can become electromagnetic energy, and an Omega-level mutant.
 
